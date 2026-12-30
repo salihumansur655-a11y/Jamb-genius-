@@ -299,6 +299,39 @@ h2 {
   align-items: center;
 }
 
+.tutor {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+}
+
+.tutor-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.tutor-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.tutor-body {
+  margin: 16px 0 0;
+  color: var(--ink);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.tutor-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
 @media (max-width: 760px) {
   .hero-grid,
   .grid3 {
