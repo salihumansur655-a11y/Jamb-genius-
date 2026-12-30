@@ -29,9 +29,22 @@ Register your own account first. Then run the final commented SQL statement in `
 ## 4. Add questions
 Open `/admin` after signing in as the admin account. Add questions with four options, the correct option and an explanation. Publish only content you own or are licensed to use.
 
-## 5. Before public launch
+## 5. Password reset and email templates
+The forgot-password flow is: `/login` → **Forgot password?** → `/forgot-password` (sends the email) → email link → `/auth/callback` (verifies the link) → `/reset-password` (choose a new password; other devices are signed out).
+
+`/auth/callback` accepts all three Supabase link formats: `?token_hash=…&type=…` (used by the custom templates below), `?code=…` (PKCE) and `#access_token=…` (default templates), so the flow works even before you install the custom templates.
+
+To install the branded templates, in Supabase → Authentication:
+1. **URL Configuration**: set **Site URL** to your production URL (e.g. `https://jambgenius.com`) and add `https://YOUR_DOMAIN/auth/callback` plus `http://localhost:3000/auth/callback` to **Redirect URLs**.
+2. **Email Templates → Reset Password**: subject `Reset your JAMB Genius password`, body = contents of `supabase/templates/recovery.html`.
+3. **Email Templates → Confirm signup**: subject `Confirm your JAMB Genius account`, body = contents of `supabase/templates/confirmation.html`.
+4. Configure custom SMTP (Resend, Postmark, etc.) before launch. The built-in sender only reaches your own team and is limited to a few emails per hour.
+
+The custom templates use `token_hash` links instead of one-click verify URLs, so email security scanners that pre-open links can't burn the token before the student clicks it, and the link works when opened on a different device from the one that requested it.
+
+## 6. Before public launch
 - Add server-side answer evaluation so correct answers are not exposed to the browser.
-- Add server-side validation, rate limiting, password reset and email templates.
+- Add server-side validation and rate limiting.
 - Add proper admin audit logs and question review workflow.
 - Test RLS policies using student and admin accounts.
 - Add privacy policy, terms, support contact and data-retention policy.
