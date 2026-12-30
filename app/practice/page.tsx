@@ -2,33 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-
-const questions = [
-  {
-    subject: "English",
-    question: "Choose the word nearest in meaning to 'Abundant'.",
-    options: ["Scarce", "Plentiful", "Empty", "Small"],
-    answer: "Plentiful",
-  },
-  {
-    subject: "Mathematics",
-    question: "What is 15% of 200?",
-    options: ["20", "25", "30", "35"],
-    answer: "30",
-  },
-  {
-    subject: "Biology",
-    question: "Which organ is responsible for pumping blood?",
-    options: ["Lungs", "Kidney", "Heart", "Liver"],
-    answer: "Heart",
-  },
-  {
-    subject: "Chemistry",
-    question: "What is the chemical symbol for water?",
-    options: ["CO2", "H2O", "O2", "NaCl"],
-    answer: "H2O",
-  },
-];
+import { practiceQuestions as questions } from "@/lib/questions";
+import { AiTutor } from "./ai-tutor";
 
 export default function PracticePage() {
   const [subject, setSubject] = useState("All");
@@ -152,6 +127,14 @@ export default function PracticePage() {
                   ? "Correct! Well done."
                   : `Not quite. The correct answer is ${question.answer}.`}
               </div>
+            )}
+
+            {submitted && (
+              <AiTutor
+                key={question.id}
+                questionId={question.id}
+                selectedOption={answers[current]}
+              />
             )}
 
             <div className="actions" style={{ marginTop: 25 }}>
