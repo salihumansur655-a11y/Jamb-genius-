@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getSupabase } from "@/lib/supabase";
+import { getAuthCallbackUrl } from "@/lib/auth-redirect";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -24,6 +25,7 @@ export default function RegisterPage() {
         email,
         password,
         options: {
+          emailRedirectTo: getAuthCallbackUrl(),
           data: {
             full_name: name,
           },
